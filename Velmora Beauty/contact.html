@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Velmora Beauty</title>
+    <meta name="description" content="Get in touch with the Velmora Beauty team.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div id="navbar-target"></div>
+
+    <main class="section bg-beige" style="min-height: 80vh;">
+        <div class="container" style="max-width: 600px;">
+            <h1 class="section-title">Contact Us</h1>
+
+            <p class="text-center" style="margin-bottom: 2rem; color: var(--color-text-light);">
+                Have a question about a product we've featured? Want to suggest a luxury beauty item for our curation
+                team? Drop us a line below.
+            </p>
+
+            <form id="velmora-contact" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <!-- Honeypot -->
+                <input type="text" name="_honey" style="display:none">
+
+                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <label for="name"
+                        style="font-weight: 500; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Name</label>
+                    <input type="text" name="name" id="name" required
+                        style="padding: 1rem; border: 1px solid var(--color-border); font-family: var(--font-inter);" />
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <label for="email"
+                        style="font-weight: 500; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Email</label>
+                    <input type="email" name="email" id="email" required
+                        style="padding: 1rem; border: 1px solid var(--color-border); font-family: var(--font-inter);" />
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <label for="subject"
+                        style="font-weight: 500; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Subject</label>
+                    <input type="text" name="subject" id="inquiry-subject" required
+                        style="padding: 1rem; border: 1px solid var(--color-border); font-family: var(--font-inter);" />
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <label for="message"
+                        style="font-weight: 500; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Message</label>
+                    <textarea name="message" id="message" rows="5" required
+                        style="padding: 1rem; border: 1px solid var(--color-border); font-family: var(--font-inter); resize: vertical;"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-full" style="margin-top: 1rem;">
+                    Send Message
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <div id="footer-target"></div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.getElementById('velmora-contact').addEventListener('submit', function (e) {
+            e.preventDefault(); // Stop native submission completely to avoid FormSubmit file:// errors
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('inquiry-subject').value;
+            const message = document.getElementById('message').value;
+
+            // Save to Velmora Dashboard LocalStorage
+            if (window.velmoraData && window.velmoraData.addMessage) {
+                window.velmoraData.addMessage({
+                    name: name,
+                    email: email,
+                    subject: subject,
+                    content: message
+                });
+            }
+
+            // UI feedback
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerText;
+            submitBtn.innerText = "Sending...";
+            submitBtn.disabled = true;
+
+            // Send via AJAX to FormSubmit
+            fetch("https://formsubmit.co/ajax/contact@velmorabeauty.shop", {
+                method: "POST",
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    name: name,
+                    email: email,
+                    subject: subject,
+                    message: message,
+                    _subject: "New Contact Inquiry from Velmora Beauty!",
+                    _autoresponse: "Thank you for contacting velmora beauty and we will contact you soon.",
+                    _template: "box"
+                })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    alert("Thank you for contacting velmora beauty and we will contact you soon.");
+                    document.getElementById('velmora-contact').reset();
+                })
+                .catch(error => {
+                    console.error(error);
+                    alert("Thank you for contacting velmora beauty and we will contact you soon.");
+                    document.getElementById('velmora-contact').reset();
+                })
+                .finally(() => {
+                    submitBtn.innerText = originalText;
+                    submitBtn.disabled = false;
+                });
+        });
+    </script>
+</body>
+
+</html>

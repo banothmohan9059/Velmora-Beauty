@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | Velmora Beauty</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div id="navbar-target"></div>
+
+    <!-- Populated via JS -->
+    <main id="product-detail-view" class="product-detail-page">
+        <div class="container">
+            <div class="product-detail-grid">
+
+                <!-- Left: Image -->
+                <div class="product-image-container fade-in">
+                    <img id="detail-image" src="" alt="Product" class="detail-main-image">
+                </div>
+
+                <!-- Right: Info -->
+                <div class="product-info-container fade-in">
+                    <span id="detail-category" class="detail-category"></span>
+                    <h1 id="detail-title" class="detail-title"></h1>
+                    <span id="detail-price"
+                        style="display:block; font-size: 1.5rem; font-weight: 500; font-family: var(--font-playfair); color: var(--color-gold); margin-bottom: 1.5rem;"></span>
+                    <p id="detail-short-desc" class="detail-short-desc"></p>
+
+                    <div class="detail-description">
+                        <h3>Overview</h3>
+                        <p id="detail-desc"></p>
+                    </div>
+
+                    <div class="detail-benefits">
+                        <h3>Key Benefits</h3>
+                        <ul id="detail-benefits"></ul>
+                    </div>
+
+                    <div class="detail-who">
+                        <h3>Who It's For</h3>
+                        <p id="detail-who"></p>
+                    </div>
+
+                    <div class="detail-who" id="detail-why-container" style="display:none;">
+                        <h3>Why Customers Love It</h3>
+                        <p id="detail-why"></p>
+                    </div>
+
+                    <div class="detail-who" id="detail-how-container" style="display:none;">
+                        <h3>How To Use</h3>
+                        <p id="detail-how"></p>
+                    </div>
+
+                    <div class="detail-actions" style="display:flex; flex-direction:column; gap:1rem;">
+                        <button id="detail-add-cart-btn" class="btn btn-primary w-full affiliate-btn">
+                            Add to Cart
+                        </button>
+                        <a id="detail-affiliate-link" href="#" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-outline w-full affiliate-btn" style="text-align:center;">
+                            Buy on Amazon
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-target"></div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

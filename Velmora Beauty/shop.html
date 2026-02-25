@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop All Products | Velmora Beauty</title>
+    <meta name="description" content="Browse our curated collection of luxury beauty, skincare, and tools.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div id="navbar-target"></div>
+
+    <main class="section bg-beige" style="min-height: 80vh;">
+        <div class="container">
+            <h1 class="section-title">All Products</h1>
+            <p class="text-center" style="margin-bottom: 3rem; color: var(--color-text-light);">
+                Discover our full selection of luxury beauty essentials, curated just for you.
+            </p>
+
+            <!-- Injected via JS -->
+            <div id="shop-grid" class="product-grid"></div>
+        </div>
+    </main>
+
+    <div id="footer-target"></div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

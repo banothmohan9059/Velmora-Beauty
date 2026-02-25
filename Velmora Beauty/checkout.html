@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Velmora Beauty</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .checkout-page {
+            padding: 6rem 0;
+            min-height: 70vh;
+            background-color: var(--color-bg);
+        }
+
+        .checkout-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 2rem;
+        }
+
+        .checkout-form-container {
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--color-border);
+        }
+
+        .checkout-header {
+            font-family: var(--font-playfair);
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--color-border);
+            padding-bottom: 1rem;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+        .form-section h3 {
+            font-family: var(--font-playfair);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .input-group {
+            margin-bottom: 1rem;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .input-row .input-group {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--color-text-light);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--color-border);
+            border-radius: 4px;
+            font-family: var(--font-inter);
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--color-gold);
+        }
+
+        /* Order Summary Side */
+        .order-summary {
+            background: #fafafa;
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--color-border);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--color-border);
+            font-size: 1.2rem;
+            font-weight: 600;
+            font-family: var(--font-playfair);
+        }
+
+        .place-order-btn {
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        /* Success Overlay */
+        .success-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        .success-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .success-card {
+            background: white;
+            padding: 4rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            max-width: 500px;
+            border: 1px solid var(--color-border);
+        }
+
+        @media (max-width: 768px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+
+            .order-summary {
+                order: -1;
+                /* Show summary on top on mobile */
+                position: static;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="navbar-target"></div>
+
+    <main class="checkout-page">
+        <div class="container fade-in">
+            <div class="checkout-container">
+
+                <!-- Left: Forms -->
+                <div class="checkout-form-container">
+                    <h1 class="checkout-header">Secure Checkout</h1>
+
+                    <form id="checkout-form">
+                        <!-- Contact Info -->
+                        <div class="form-section">
+                            <h3>Contact Information</h3>
+                            <div class="input-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" required placeholder="you@example.com">
+                            </div>
+                        </div>
+
+                        <!-- Shipping Info -->
+                        <div class="form-section">
+                            <h3>Shipping Address</h3>
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label for="firstName">First Name</label>
+                                    <input type="text" id="firstName" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="lastName">Last Name</label>
+                                    <input type="text" id="lastName" required>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="address">Address</label>
+                                <input type="text" id="address" required placeholder="123 Luxury Lane">
+                            </div>
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label for="city">City</label>
+                                    <input type="text" id="city" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="state">State / Province</label>
+                                    <input type="text" id="state" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="zip">ZIP / Postal Code</label>
+                                    <input type="text" id="zip" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Payment Info (Mock) -->
+                        <div class="form-section">
+                            <h3>Payment Details</h3>
+                            <p style="font-size: 0.85rem; color: #666; margin-bottom: 1rem;">
+                                This is a secure mock environment. No real charges are made.
+                            </p>
+                            <div class="input-group">
+                                <label for="cardName">Name on Card</label>
+                                <input type="text" id="cardName" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="cardNumber">Card Number</label>
+                                <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19"
+                                    required>
+                            </div>
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label for="expiry">Expiry Date</label>
+                                    <input type="text" id="expiry" placeholder="MM/YY" maxlength="5" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="cvv">CVV</label>
+                                    <input type="text" id="cvv" placeholder="123" maxlength="4" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary place-order-btn" id="submit-order-btn">Place
+                            Order</button>
+                    </form>
+                </div>
+
+                <!-- Right: Order Summary -->
+                <div class="order-summary">
+                    <h3 style="font-family: var(--font-playfair); margin-bottom: 1.5rem; font-size: 1.2rem;">Order
+                        Summary</h3>
+
+                    <div id="checkout-items-list"
+                        style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); padding-bottom: 1rem;">
+                        <!-- Injected via JS -->
+                    </div>
+
+                    <div class="summary-item">
+                        <span>Subtotal</span>
+                        <span id="checkout-subtotal">$0.00</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Shipping</span>
+                        <span>Free</span>
+                    </div>
+
+                    <div class="summary-total">
+                        <span>Total</span>
+                        <span id="checkout-total">$0.00</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div class="success-overlay" id="success-overlay">
+        <div class="success-card fade-in">
+            <h2 style="font-family: var(--font-playfair); font-size: 2rem; margin-bottom: 1rem;">Thank You!</h2>
+            <p style="margin-bottom: 2rem; color: var(--color-text-light);">Your elegant order has been placed. We have
+                sent a confirmation to your email address.</p>
+            <a href="shop.html" class="btn btn-primary">Continue Shopping</a>
+        </div>
+    </div>
+
+    <div id="footer-target"></div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Wait for data
+            await window.velmoraData.ready();
+
+            const cartItems = JSON.parse(localStorage.getItem('velmora_cart')) || [];
+
+            // Redirect if cart is empty
+            if (cartItems.length === 0) {
+                window.location.href = 'cart.html';
+                return;
+            }
+
+            const itemsListEl = document.getElementById('checkout-items-list');
+            const subtotalEl = document.getElementById('checkout-subtotal');
+            const totalEl = document.getElementById('checkout-total');
+            const form = document.getElementById('checkout-form');
+            const overlay = document.getElementById('success-overlay');
+            const submitBtn = document.getElementById('submit-order-btn');
+
+            let subtotal = 0;
+
+            cartItems.forEach(item => {
+                const product = window.velmoraData.products.find(p => p.id === item.id);
+                if (product) {
+                    const priceVal = parseFloat(product.price.replace('$', ''));
+                    const itemTotal = priceVal * item.quantity;
+                    subtotal += itemTotal;
+
+                    const row = document.createElement('div');
+                    row.style.display = 'flex';
+                    row.style.justifyContent = 'space-between';
+                    row.style.marginBottom = '0.5rem';
+                    row.style.fontSize = '0.9rem';
+
+                    row.innerHTML = `
+                        <div>
+                            <span style="color:var(--color-text-light);">${item.quantity}x</span> 
+                            ${product.title}
+                        </div>
+                        <div>$${itemTotal.toFixed(2)}</div>
+                    `;
+                    itemsListEl.appendChild(row);
+                }
+            });
+
+            const formattedTotal = '$' + subtotal.toFixed(2);
+            subtotalEl.textContent = formattedTotal;
+            totalEl.textContent = formattedTotal;
+
+            // Form Submit Logic
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                // Show loading state
+                submitBtn.textContent = 'Processing...';
+                submitBtn.disabled = true;
+
+                // Simulate payment processing delay
+                setTimeout(() => {
+                    // Clear Cart
+                    localStorage.removeItem('velmora_cart');
+                    document.dispatchEvent(new Event('cartUpdated')); // Update navbar counter
+
+                    // Show Success
+                    overlay.classList.add('active');
+                }, 1500);
+            });
+
+            // Format Card Number (simple UX)
+            document.getElementById('cardNumber').addEventListener('input', function (e) {
+                var target = e.target, position = target.selectionEnd, length = target.value.length;
+                target.value = target.value.replace(/[^\d]/g, '').replace(/(.{4})/g, '$1 ').trim();
+                target.selectionEnd = position += ((target.value.charAt(position - 1) === ' ' && target.value.charAt(length - 1) === ' ' && length !== target.value.length) ? 1 : 0);
+            });
+
+            // Format Expiry (MM/YY)
+            document.getElementById('expiry').addEventListener('input', function (e) {
+                var input = e.target.value.replace(/\D/g, '').substring(0, 4);
+                var month = input.substring(0, 2);
+                var year = input.substring(2, 4);
+
+                if (input.length > 2) {
+                    e.target.value = month + '/' + year;
+                } else {
+                    e.target.value = month;
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

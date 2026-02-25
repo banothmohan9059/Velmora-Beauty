@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | Velmora Beauty</title>
+    <style>
+        /* Google Fonts Import */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+        :root {
+            --color-beige: #F5F5DC;
+            --color-black: #1A1A1A;
+            --color-gold: #C5A059;
+            --color-border: #E5E5D5;
+            --font-inter: 'Inter', sans-serif;
+            --font-playfair: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            font-family: var(--font-inter);
+            color: var(--color-black);
+        }
+
+        .admin-header {
+            background-color: var(--color-black);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-header h1 {
+            font-family: var(--font-playfair);
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .card h2 {
+            font-family: var(--font-playfair);
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--color-border);
+            padding-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        input[type="text"],
+        input[type="url"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--color-border);
+            border-radius: 4px;
+            font-family: var(--font-inter);
+            font-size: 0.95rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .checkbox-group label {
+            margin-bottom: 0;
+        }
+
+        .btn {
+            background-color: var(--color-black);
+            color: white;
+            border: none;
+            padding: 1rem;
+            width: 100%;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 1rem;
+            transition: 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--color-gold);
+        }
+
+        .btn-danger {
+            background-color: #d9534f;
+        }
+
+        .btn-danger:hover {
+            background-color: #c9302c;
+        }
+
+        .product-list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid var(--color-border);
+            margin-bottom: 1rem;
+            border-radius: 4px;
+        }
+
+        .product-list-item h4 {
+            margin-bottom: 0.2rem;
+        }
+
+        #notification {
+            display: none;
+            background: #4CAF50;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            margin-top: 1rem;
+            border-radius: 4px;
+        }
+
+        /* Inbox Styling */
+        .inbox-card {
+            grid-column: 1 / -1;
+            margin-top: 2rem;
+        }
+
+        .message-item {
+            background: #fafafa;
+            border: 1px solid var(--color-border);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 4px;
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .message-header h3 {
+            font-family: var(--font-playfair);
+            margin-bottom: 0.2rem;
+        }
+
+        .message-meta {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .message-body {
+            font-family: var(--font-inter);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            white-space: pre-wrap;
+        }
+
+        .reply-btn {
+            background-color: var(--color-gold);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .reply-btn:hover {
+            background-color: #b08d4b;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        // Simple Client-Side Auth to keep customers out of the dashboard
+        const pass = prompt("Enter Admin Password to access Velmora Dashboard:");
+        if (pass !== "velmoraAdmin@321") {
+            window.location.replace("index.html");
+        }
+    </script>
+
+    <header class="admin-header">
+        <h1>Velmora Beauty Admin Panel</h1>
+        <a href="index.html"
+            style="color: white; text-decoration: none; border-bottom: 1px solid var(--color-gold);">Return to Live
+            Site</a>
+    </header>
+
+    <div class="container">
+        <!-- Add Product Form -->
+        <div class="card">
+            <h2 id="form-title">Add New Product</h2>
+            <div id="notification">Product added successfully!</div>
+
+            <form id="add-product-form">
+                <div class="form-group">
+                    <label for="title">Product Title</label>
+                    <input type="text" id="title" required placeholder="Ex: Crystal Jade Roller">
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="Skincare">Skincare</option>
+                        <option value="Tools">Tools</option>
+                        <option value="Hair Care">Hair Care</option>
+                        <option value="Makeup Tools">Makeup Tools</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="price">Price Format (e.g. $85.00)</label>
+                    <input type="text" id="price" required placeholder="$0.00">
+                </div>
+
+                <div class="form-group">
+                    <label for="shortDescription">Short Description</label>
+                    <input type="text" id="shortDescription" required placeholder="A brief 1-sentence hook.">
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Full Description</label>
+                    <textarea id="description" rows="4" required placeholder="Full product overview..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Product Image</label>
+                    <div id="drop-zone"
+                        style="border: 2px dashed var(--color-gold); padding: 2rem; text-align: center; cursor: pointer; border-radius: 4px; background: #fafafa; transition: background 0.3s;">
+                        <span id="drop-zone-text">Drop image here or click to upload</span>
+                        <input type="file" id="imageFile" accept="image/*" style="display: none;">
+                    </div>
+                </div>
+                <!-- Hidden inputs for fallback / edit state -->
+                <div class="form-group" style="display: none;">
+                    <input type="url" id="imageUrl">
+                </div>
+                <div id="image-preview-container"
+                    style="display: none; margin-bottom: 1rem; align-items: center; gap: 1rem;">
+                    <img id="image-preview" src=""
+                        style="height: 60px; max-width: 100px; border-radius: 4px; border: 1px solid var(--color-border); object-fit: cover;">
+                    <button type="button" id="remove-image-btn"
+                        style="background:none; border:none; color: #d9534f; cursor:pointer; font-size: 0.85rem; text-decoration: underline;">Remove
+                        File</button>
+                </div>
+
+                <div class="form-group">
+                    <label for="benefits">Key Benefits (Comma-separated)</label>
+                    <input type="text" id="benefits" required
+                        placeholder="Reduces puffiness, Cooling sensation, Elegant">
+                </div>
+
+                <div class="form-group">
+                    <label for="whoIsItFor">Who Is It For?</label>
+                    <input type="text" id="whoIsItFor" required placeholder="Skincare lovers looking to depuff.">
+                </div>
+
+                <div class="form-group">
+                    <label for="whyLoveIt">Why Customers Love It</label>
+                    <textarea id="whyLoveIt" rows="3"
+                        placeholder="Reasons why this product is loved... (Optional)"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="howToUse">How To Use</label>
+                    <textarea id="howToUse" rows="3" placeholder="Step-by-step instructions... (Optional)"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="affiliateLink">Amazon Affiliate Link</label>
+                    <input type="url" id="affiliateLink" required placeholder="https://amazon.com/dp/...">
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="featured">
+                    <label for="featured">Add to 'Featured' section on Home</label>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="trending">
+                    <label for="trending">Add to 'Trending' section on Home</label>
+                </div>
+
+                <button type="submit" class="btn">Add Product to Store</button>
+            </form>
+        </div>
+
+        <!-- Manage Products List -->
+        <div class="card">
+            <h2>Manage Active Products</h2>
+            <button id="reset-btn" class="btn btn-danger"
+                style="margin-top:0; margin-bottom: 1.5rem; padding: 0.5rem;">Reset All to Default Mock Data</button>
+            <div id="admin-product-list">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+
+        <!-- Customer Messages Inbox -->
+        <div class="card inbox-card">
+            <h2>Customer Messages Inbox</h2>
+            <p style="margin-bottom: 1.5rem; color: #666; font-size: 0.9rem;">
+                Inquiries from the Contact page are automatically stored here. Click Reply to instantly open your email
+                client with a branded Velmora Beauty response template pre-filled!
+            </p>
+            <div id="admin-inbox-list">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-storage-compat.js"></script>
+    <script src="data.js"></script>
+    <script>
+        // Admin Logic
+        const form = document.getElementById('add-product-form');
+        const notification = document.getElementById('notification');
+        const productListEl = document.getElementById('admin-product-list');
+        const storage = firebase.storage();
+
+        let editingProductId = null;
+        let selectedImageFile = null;
+
+        // --- Drag and Drop Logic ---
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('imageFile');
+        const dropZoneText = document.getElementById('drop-zone-text');
+        const previewContainer = document.getElementById('image-preview-container');
+        const previewImg = document.getElementById('image-preview');
+        const removeImgBtn = document.getElementById('remove-image-btn');
+        const hiddenImageUrl = document.getElementById('imageUrl');
+        const submitBtn = form.querySelector('button[type="submit"]');
+
+        dropZone.addEventListener('click', () => fileInput.click());
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.style.background = '#e9e9e9';
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.style.background = '#fafafa';
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.style.background = '#fafafa';
+            if (e.dataTransfer.files.length) {
+                handleFileSelect(e.dataTransfer.files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length) {
+                handleFileSelect(e.target.files[0]);
+            }
+        });
+
+        function handleFileSelect(file) {
+            if (!file.type.startsWith('image/')) {
+                alert('Please drop an image file.');
+                return;
+            }
+            selectedImageFile = file;
+            dropZone.style.display = 'none';
+            previewContainer.style.display = 'flex';
+
+            // Show local preview
+            const reader = new FileReader();
+            reader.onload = (e) => previewImg.src = e.target.result;
+            reader.readAsDataURL(file);
+        }
+
+        removeImgBtn.addEventListener('click', () => {
+            selectedImageFile = null;
+            fileInput.value = '';
+            hiddenImageUrl.value = ''; // Clear fallback URL if any
+            previewContainer.style.display = 'none';
+            previewImg.src = '';
+            dropZone.style.display = 'block';
+        });
+
+        function setFallbackPreview(url) {
+            if (url) {
+                hiddenImageUrl.value = url;
+                selectedImageFile = null;
+                dropZone.style.display = 'none';
+                previewContainer.style.display = 'flex';
+                previewImg.src = url;
+            } else {
+                removeImgBtn.click();
+            }
+        }
+        // --- End Drag and Drop ---
+
+        function renderAdminProductList() {
+            productListEl.innerHTML = '';
+            const products = window.velmoraData.products;
+
+            products.forEach(p => {
+                const item = document.createElement('div');
+                item.className = 'product-list-item';
+                item.innerHTML = `
+          <div>
+            <h4>${p.title}</h4>
+            <span style="font-size:0.8rem; color:#666;">${p.category}</span>
+          </div>
+          <div style="display:flex; gap:1rem; align-items:center;">
+            <button onclick="editProductHandler('${p.id}')" style="background:none; border:none; color: var(--color-gold); cursor:pointer;">Edit</button>
+            <button onclick="removeProductHandler('${p.id}')" style="background:none; border:none; color: #d9534f; cursor:pointer;">Delete</button>
+          </div>
+        `;
+                productListEl.appendChild(item);
+            });
+        }
+
+        function editProductHandler(id) {
+            const product = window.velmoraData.products.find(p => p.id === id);
+            if (!product) return;
+
+            editingProductId = product.id;
+            document.getElementById('form-title').textContent = 'Edit Product';
+            submitBtn.textContent = 'Save Changes';
+            submitBtn.style.backgroundColor = 'var(--color-gold)';
+
+            // Populate form
+            document.getElementById('title').value = product.title || '';
+            document.getElementById('category').value = product.category || 'Skincare';
+            document.getElementById('price').value = product.price || '';
+            document.getElementById('shortDescription').value = product.shortDescription || '';
+            document.getElementById('description').value = product.description || '';
+            document.getElementById('benefits').value = (product.benefits || []).join(', ');
+            document.getElementById('whoIsItFor').value = product.whoIsItFor || '';
+            document.getElementById('whyLoveIt').value = product.whyLoveIt || '';
+            document.getElementById('howToUse').value = product.howToUse || '';
+            document.getElementById('affiliateLink').value = product.affiliateLink || '';
+            document.getElementById('featured').checked = !!product.featured;
+            document.getElementById('trending').checked = !!product.trending;
+
+            // Image Preview
+            setFallbackPreview(product.imageUrl);
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function cancelEdit() {
+            editingProductId = null;
+            document.getElementById('form-title').textContent = 'Add New Product';
+            submitBtn.textContent = 'Add Product to Store';
+            submitBtn.style.backgroundColor = 'var(--color-black)';
+            form.reset();
+            removeImgBtn.click();
+        }
+
+        function removeProductHandler(id) {
+            if (confirm('Are you sure you want to delete this product?')) {
+                window.velmoraData.removeProduct(id);
+                renderAdminProductList();
+            }
+        }
+
+        document.getElementById('reset-btn').addEventListener('click', async () => {
+            if (confirm('This will wipe all custom products and restore the original 6 default products. Are you sure?')) {
+                const snapshot = await firebase.firestore().collection('products').get();
+                const batch = firebase.firestore().batch();
+                snapshot.docs.forEach(doc => {
+                    batch.delete(doc.ref);
+                });
+                await batch.commit();
+                location.reload();
+            }
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Validate Image
+            if (!selectedImageFile && !hiddenImageUrl.value) {
+                alert('Please upload an image or provide an image link.');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Saving...';
+
+            try {
+                let currentImageUrl = hiddenImageUrl.value;
+
+                // Handle Image Upload if a new file was selected
+                if (selectedImageFile) {
+                    const storageRef = storage.ref(`products/${Date.now()}_${selectedImageFile.name}`);
+                    const uploadTask = await storageRef.put(selectedImageFile);
+                    currentImageUrl = await uploadTask.ref.getDownloadURL();
+                }
+
+                // Generate a simple slug from title
+                const title = document.getElementById('title').value;
+                const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+                const productObj = {
+                    id: editingProductId || Date.now().toString(),
+                    slug: slug,
+                    title: title,
+                    category: document.getElementById('category').value,
+                    price: document.getElementById('price').value,
+                    shortDescription: document.getElementById('shortDescription').value,
+                    description: document.getElementById('description').value,
+                    imageUrl: currentImageUrl,
+                    benefits: document.getElementById('benefits').value.split(',').map(b => b.trim()),
+                    whoIsItFor: document.getElementById('whoIsItFor').value,
+                    whyLoveIt: document.getElementById('whyLoveIt').value,
+                    howToUse: document.getElementById('howToUse').value,
+                    pros: [],
+                    affiliateLink: document.getElementById('affiliateLink').value,
+                    featured: document.getElementById('featured').checked,
+                    trending: document.getElementById('trending').checked
+                };
+
+                if (editingProductId) {
+                    await window.velmoraData.updateProduct(editingProductId, productObj);
+                    notification.textContent = 'Product updated successfully!';
+                } else {
+                    await window.velmoraData.addProduct(productObj);
+                    notification.textContent = 'Product added successfully!';
+                }
+
+                cancelEdit();
+                renderAdminProductList();
+
+                // Notify
+                notification.style.display = 'block';
+                setTimeout(() => {
+                    notification.style.display = 'none';
+                }, 3000);
+
+            } catch (error) {
+                console.error("Error saving product:", error);
+                alert("An error occurred while saving the product.");
+            } finally {
+                submitBtn.disabled = false;
+                if (!editingProductId) submitBtn.textContent = 'Add Product to Store';
+                else submitBtn.textContent = 'Save Changes';
+            }
+        });
+
+        // Initialize Inbox Logic
+        const inboxListEl = document.getElementById('admin-inbox-list');
+
+        function renderInbox() {
+            inboxListEl.innerHTML = '';
+            const messages = window.velmoraData.messages || [];
+
+            if (messages.length === 0) {
+                inboxListEl.innerHTML = '<p style="color: #666; font-style: italic;">No new messages in your inbox.</p>';
+                return;
+            }
+
+            // Sort newest first
+            const sorted = [...messages].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            sorted.forEach(msg => {
+                const dateStr = new Date(msg.date).toLocaleString();
+
+                // Construct the complex Mailto link for Replaying
+                const replySubject = encodeURIComponent(`Reply from Velmora Beauty: Re: ${msg.subject}`);
+                const currentDomain = window.location.origin;
+                const replyBody = encodeURIComponent(`Hi ${msg.name},\n\n[Type your response here]\n\n\n---\nThank you,\nVelmora Beauty Support Team\nLuxury Beauty Curator\n${currentDomain}\n\n---\nOn ${dateStr}, ${msg.name} wrote:\n> ${msg.content}`);
+                const mailtoLink = `mailto:${msg.email}?subject=${replySubject}&body=${replyBody}`;
+
+                const item = document.createElement('div');
+                item.className = 'message-item';
+                item.innerHTML = `
+                    <div class="message-header">
+                        <div>
+                            <h3>${msg.subject} ${msg.replied ? '<span style="color: #4CAF50; font-size: 0.9rem; margin-left: 0.5rem;">✓ Replied</span>' : ''}</h3>
+                            <div class="message-meta">From: ${msg.name} (${msg.email})</div>
+                            <div class="message-meta">Received: ${dateStr}</div>
+                        </div>
+                        <button onclick="deleteMessageHandler('${msg.id}')" style="background:none; border:none; color: #d9534f; cursor:pointer; font-size: 0.85rem; text-decoration: underline;">Archive/Delete</button>
+                    </div>
+                    <div class="message-body">${msg.content}</div>
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <a href="${mailtoLink}" class="reply-btn">Send Reply</a>
+                        ${!msg.replied ? `<button onclick="markRepliedHandler('${msg.id}')" style="background:none; border:none; color: #666; cursor:pointer; font-size: 0.85rem; text-decoration:underline;">Mark as Replied</button>` : ''}
+                    </div>
+                `;
+                inboxListEl.appendChild(item);
+            });
+        }
+
+        function deleteMessageHandler(id) {
+            if (confirm('Are you sure you want to delete this message from the inbox?')) {
+                window.velmoraData.removeMessage(id);
+                renderInbox();
+            }
+        }
+
+        async function markRepliedHandler(id) {
+            await window.velmoraData.markMessageAsReplied(id);
+            renderInbox();
+        }
+
+
+        // Initial renders
+        window.velmoraData.ready().then(() => {
+            renderAdminProductList();
+            renderInbox();
+        });
+    </script>
+</body>
+
+</html>

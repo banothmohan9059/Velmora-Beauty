@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | Velmora Beauty</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .cart-page {
+            padding: 6rem 0;
+            min-height: 60vh;
+        }
+
+        .cart-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .cart-header {
+            font-family: var(--font-playfair);
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--color-border);
+            padding-bottom: 1rem;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .cart-item-info {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .cart-item-title {
+            font-family: var(--font-playfair);
+            font-size: 1.1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .cart-item-price {
+            color: var(--color-gold);
+            font-weight: 500;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .quantity-input {
+            width: 60px;
+            padding: 0.5rem;
+            border: 1px solid var(--color-border);
+            text-align: center;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #d9534f;
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 0.85rem;
+        }
+
+        .cart-summary {
+            margin-top: 2rem;
+            text-align: right;
+        }
+
+        .cart-total {
+            font-size: 1.5rem;
+            font-weight: 600;
+            font-family: var(--font-playfair);
+            margin-bottom: 1rem;
+        }
+
+        .empty-cart-message {
+            text-align: center;
+            padding: 3rem 0;
+            color: var(--color-text-light);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="navbar-target"></div>
+
+    <main class="cart-page bg-beige">
+        <div class="container fade-in">
+            <div class="cart-container">
+                <h1 class="cart-header">Your Shopping Cart</h1>
+                <div id="cart-items-container">
+                    <!-- Populated via JS -->
+                </div>
+                <div id="cart-summary-container" class="cart-summary" style="display:none;">
+                    <div class="cart-total">Total: <span id="cart-total-price">$0.00</span></div>
+                    <button class="btn btn-primary" onclick="window.location.href='checkout.html'">Proceed to
+                        Checkout</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-target"></div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

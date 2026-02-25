@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Velmora Beauty | Luxury Beauty, Curated.</title>
+  <meta name="description" content="Discover high-quality beauty products and elevate your glow with Velmora Beauty.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- Injected via JS -->
+  <div id="navbar-target"></div>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-content animate-fade-in">
+        <h1>Luxury Beauty, <br /><span class="gold-accent">Curated.</span></h1>
+        <p>Elevate Your Glow with our premium selections of skincare, tools, and modern beauty essentials.</p>
+        <div class="hero-actions">
+          <a href="shop.html" class="btn btn-primary">Shop All Products</a>
+          <a href="categories.html?id=skincare" class="btn btn-outline bg-beige">Explore Skincare</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section bg-beige">
+      <div class="container">
+        <h2 class="section-title">Featured Luxury Beauty Products</h2>
+        <!-- Injected via JS -->
+        <div id="featured-grid" class="product-grid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Trending Beauty Finds</h2>
+        <!-- Injected via JS -->
+        <div id="trending-grid" class="product-grid"></div>
+      </div>
+    </section>
+
+    <section class="section bg-black text-ivory text-center email-signup">
+      <div class="container">
+        <h2>Follow Velmora Beauty</h2>
+        <p>Discover our curated mood boards and exclusive beauty inspiration on Pinterest.</p>
+        <a href="https://www.pinterest.com/873135583915106004/" target="_blank" rel="noopener noreferrer"
+          class="btn btn-secondary" style="display: inline-block; margin-top: 1rem;">
+          Follow on Pinterest
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Injected via JS -->
+  <div id="footer-target"></div>
+
+  <!-- Scripts -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
